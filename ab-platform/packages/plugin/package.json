@@ -1,0 +1,14 @@
+{
+  "name": "plugin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --minify --outfile=dist/ab.js --target=es2018 --format=iife --global-name=ABPlugin",
+    "dev": "esbuild src/index.ts --bundle --outfile=dist/ab.js --target=es2018 --format=iife --global-name=ABPlugin --watch",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  }
+}
