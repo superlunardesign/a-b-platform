@@ -9,7 +9,6 @@ import Link from "next/link";
 
 export default function NewSitePage() {
   const router = useRouter();
-  const supabase = createClient();
 
   const [name, setName] = useState("");
   const [domain, setDomain] = useState("");
@@ -28,6 +27,7 @@ export default function NewSitePage() {
     setSaving(true);
     setError(null);
 
+    const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       setError("Not authenticated");

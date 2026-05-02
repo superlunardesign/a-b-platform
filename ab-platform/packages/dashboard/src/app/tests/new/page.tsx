@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, FlaskConical } from "lucide-react";
@@ -29,12 +29,10 @@ const CONVERSION_LABELS: Record<ConversionType, { label: string; placeholder: st
   },
 };
 
-export default function NewTestPage() {
+function NewTestForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const siteId = searchParams.get("site_id") ?? "";
-
-  const supabase = createClient();
 
   const [form, setForm] = useState({
     name: "",
@@ -70,6 +68,7 @@ export default function NewTestPage() {
     setSaving(true);
     setError(null);
 
+    const supabase = createClient();
     const { data, error: insertError } = await supabase
       .from("tests")
       .insert({
@@ -232,6 +231,14 @@ export default function NewTestPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function NewTestPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-950" />}>
+      <NewTestForm />
+    </Suspense>
   );
 }
 

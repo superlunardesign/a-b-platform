@@ -47,7 +47,8 @@ export function ConversionChart({ testId }: Props) {
 
       for (const e of events) {
         const date = e.created_at.split("T")[0];
-        const variant = (e.sessions as { variant: string }).variant as "control" | "variant";
+        const sessionsArr = e.sessions as unknown as { variant: string }[];
+        const variant = (Array.isArray(sessionsArr) ? sessionsArr[0] : sessionsArr as unknown as { variant: string }).variant as "control" | "variant";
 
         if (!byDate[date]) byDate[date] = { control: 0, variant: 0 };
         byDate[date][variant]++;

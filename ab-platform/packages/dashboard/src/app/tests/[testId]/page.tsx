@@ -8,6 +8,7 @@ import { ArrowLeft, Map } from "lucide-react";
 import { StatCard } from "@/components/StatCard";
 import { ConversionChart } from "@/components/ConversionChart";
 import { ScrollDepthChart } from "@/components/ScrollDepthChart";
+import { TestStatusControls } from "@/components/TestStatusControls";
 
 interface TestPageProps {
   params: { testId: string };
@@ -117,13 +118,16 @@ export default async function TestResultsPage({ params }: TestPageProps) {
             </p>
           </div>
 
-          <Link
-            href={`/tests/${params.testId}/heatmap`}
-            className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
-          >
-            <Map size={14} />
-            View Heatmap
-          </Link>
+          <div className="flex items-center gap-3">
+            <TestStatusControls testId={params.testId} currentStatus={test.status} />
+            <Link
+              href={`/tests/${params.testId}/heatmap`}
+              className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg text-sm transition-colors"
+            >
+              <Map size={14} />
+              View Heatmap
+            </Link>
+          </div>
         </div>
 
         {/* Stat Cards */}
